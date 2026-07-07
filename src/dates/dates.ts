@@ -99,7 +99,17 @@ export function formatISODate(date: Date): string {
   return isoString.slice(0, 10);
 }
 
-/** Parse an epoch-millisecond timestamp or ISO string into a validated `Date`. */
+/**
+ * Parse an ISO-8601 date or date-time string into a validated `Date`, returning
+ * `null` when the input is not a recognisable date.
+ *
+ * @example
+ * ```ts
+ * parseISODate('2026-07-07');           // Date
+ * parseISODate('2026-07-07T09:30:00Z'); // Date
+ * parseISODate('not a date');           // null
+ * ```
+ */
 export function parseISODate(input: string): Date | null {
   const parsed = new Date(input);
   return Number.isNaN(parsed.getTime()) ? null : parsed;
